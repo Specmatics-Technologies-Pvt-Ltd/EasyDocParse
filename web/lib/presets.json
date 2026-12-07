@@ -1,0 +1,770 @@
+[
+  {
+    "name": "invoice",
+    "version": 1,
+    "hasChecks": true,
+    "fields": [
+      {
+        "name": "invoice_number",
+        "type": "string"
+      },
+      {
+        "name": "invoice_date",
+        "type": "date"
+      },
+      {
+        "name": "due_date",
+        "type": "date"
+      },
+      {
+        "name": "purchase_order_number",
+        "type": "string"
+      },
+      {
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "name": "vendor",
+        "type": "object",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          },
+          {
+            "name": "tax_id",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          },
+          {
+            "name": "phone",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "customer",
+        "type": "object",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          },
+          {
+            "name": "tax_id",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "line_items",
+        "type": "list",
+        "children": [
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "quantity",
+            "type": "number"
+          },
+          {
+            "name": "unit_price",
+            "type": "number"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "name": "subtotal",
+        "type": "number"
+      },
+      {
+        "name": "tax",
+        "type": "number"
+      },
+      {
+        "name": "discount",
+        "type": "number"
+      },
+      {
+        "name": "total",
+        "type": "number"
+      },
+      {
+        "name": "amount_due",
+        "type": "number"
+      },
+      {
+        "name": "payment_terms",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "name": "receipt",
+    "version": 1,
+    "hasChecks": true,
+    "fields": [
+      {
+        "name": "merchant",
+        "type": "object",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          },
+          {
+            "name": "phone",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "date",
+        "type": "date"
+      },
+      {
+        "name": "time",
+        "type": "string"
+      },
+      {
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "name": "items",
+        "type": "list",
+        "children": [
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "quantity",
+            "type": "number"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "name": "subtotal",
+        "type": "number"
+      },
+      {
+        "name": "tax",
+        "type": "number"
+      },
+      {
+        "name": "tip",
+        "type": "number"
+      },
+      {
+        "name": "total",
+        "type": "number"
+      },
+      {
+        "name": "payment_method",
+        "type": "string"
+      },
+      {
+        "name": "card_last4",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "name": "bank_statement",
+    "version": 1,
+    "hasChecks": true,
+    "fields": [
+      {
+        "name": "bank_name",
+        "type": "string"
+      },
+      {
+        "name": "account_holder",
+        "type": "string"
+      },
+      {
+        "name": "account_number",
+        "type": "string"
+      },
+      {
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "name": "period_start",
+        "type": "date"
+      },
+      {
+        "name": "period_end",
+        "type": "date"
+      },
+      {
+        "name": "opening_balance",
+        "type": "number"
+      },
+      {
+        "name": "closing_balance",
+        "type": "number"
+      },
+      {
+        "name": "transactions",
+        "type": "list",
+        "children": [
+          {
+            "name": "date",
+            "type": "date"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "balance",
+            "type": "number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "resume",
+    "version": 1,
+    "hasChecks": false,
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "email",
+        "type": "string"
+      },
+      {
+        "name": "phone",
+        "type": "string"
+      },
+      {
+        "name": "location",
+        "type": "string"
+      },
+      {
+        "name": "summary",
+        "type": "string"
+      },
+      {
+        "name": "work_experience",
+        "type": "list",
+        "children": [
+          {
+            "name": "company",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "start_date",
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "education",
+        "type": "list",
+        "children": [
+          {
+            "name": "institution",
+            "type": "string"
+          },
+          {
+            "name": "degree",
+            "type": "string"
+          },
+          {
+            "name": "field",
+            "type": "string"
+          },
+          {
+            "name": "start_date",
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "skills",
+        "type": "list of string"
+      },
+      {
+        "name": "languages",
+        "type": "list of string"
+      },
+      {
+        "name": "certifications",
+        "type": "list of string"
+      }
+    ]
+  },
+  {
+    "name": "id_document",
+    "version": 1,
+    "hasChecks": false,
+    "fields": [
+      {
+        "name": "document_type",
+        "type": "string"
+      },
+      {
+        "name": "document_number",
+        "type": "string"
+      },
+      {
+        "name": "first_name",
+        "type": "string"
+      },
+      {
+        "name": "last_name",
+        "type": "string"
+      },
+      {
+        "name": "full_name",
+        "type": "string"
+      },
+      {
+        "name": "date_of_birth",
+        "type": "date"
+      },
+      {
+        "name": "sex",
+        "type": "string"
+      },
+      {
+        "name": "nationality",
+        "type": "string"
+      },
+      {
+        "name": "issuing_country",
+        "type": "string"
+      },
+      {
+        "name": "issue_date",
+        "type": "date"
+      },
+      {
+        "name": "expiry_date",
+        "type": "date"
+      },
+      {
+        "name": "address",
+        "type": "string"
+      },
+      {
+        "name": "mrz",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "name": "contract",
+    "version": 1,
+    "hasChecks": false,
+    "fields": [
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "contract_type",
+        "type": "string"
+      },
+      {
+        "name": "parties",
+        "type": "list",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "effective_date",
+        "type": "date"
+      },
+      {
+        "name": "end_date",
+        "type": "date"
+      },
+      {
+        "name": "term",
+        "type": "string"
+      },
+      {
+        "name": "renewal_terms",
+        "type": "string"
+      },
+      {
+        "name": "termination_terms",
+        "type": "string"
+      },
+      {
+        "name": "governing_law",
+        "type": "string"
+      },
+      {
+        "name": "payment_terms",
+        "type": "string"
+      },
+      {
+        "name": "total_value",
+        "type": "number"
+      },
+      {
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "name": "signatories",
+        "type": "list",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "party",
+            "type": "string"
+          },
+          {
+            "name": "date_signed",
+            "type": "date"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "payslip",
+    "version": 1,
+    "hasChecks": true,
+    "fields": [
+      {
+        "name": "employer",
+        "type": "object",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "employee",
+        "type": "object",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "employee_id",
+            "type": "string"
+          },
+          {
+            "name": "designation",
+            "type": "string"
+          },
+          {
+            "name": "tax_id",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "pay_period_start",
+        "type": "date"
+      },
+      {
+        "name": "pay_period_end",
+        "type": "date"
+      },
+      {
+        "name": "pay_date",
+        "type": "date"
+      },
+      {
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "name": "earnings",
+        "type": "list",
+        "children": [
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "name": "deductions",
+        "type": "list",
+        "children": [
+          {
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "name": "gross_pay",
+        "type": "number"
+      },
+      {
+        "name": "total_deductions",
+        "type": "number"
+      },
+      {
+        "name": "net_pay",
+        "type": "number"
+      },
+      {
+        "name": "year_to_date",
+        "type": "object",
+        "children": [
+          {
+            "name": "gross",
+            "type": "number"
+          },
+          {
+            "name": "deductions",
+            "type": "number"
+          },
+          {
+            "name": "net",
+            "type": "number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "bill_of_lading",
+    "version": 1,
+    "hasChecks": false,
+    "fields": [
+      {
+        "name": "bl_number",
+        "type": "string"
+      },
+      {
+        "name": "booking_number",
+        "type": "string"
+      },
+      {
+        "name": "shipper",
+        "type": "object",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "consignee",
+        "type": "object",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "notify_party",
+        "type": "object",
+        "children": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "address",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "carrier",
+        "type": "string"
+      },
+      {
+        "name": "vessel",
+        "type": "string"
+      },
+      {
+        "name": "voyage_number",
+        "type": "string"
+      },
+      {
+        "name": "port_of_loading",
+        "type": "string"
+      },
+      {
+        "name": "port_of_discharge",
+        "type": "string"
+      },
+      {
+        "name": "place_of_receipt",
+        "type": "string"
+      },
+      {
+        "name": "place_of_delivery",
+        "type": "string"
+      },
+      {
+        "name": "containers",
+        "type": "list",
+        "children": [
+          {
+            "name": "container_number",
+            "type": "string"
+          },
+          {
+            "name": "seal_number",
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "goods",
+        "type": "list",
+        "children": [
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "packages",
+            "type": "number"
+          },
+          {
+            "name": "package_type",
+            "type": "string"
+          },
+          {
+            "name": "gross_weight",
+            "type": "number"
+          },
+          {
+            "name": "weight_unit",
+            "type": "string"
+          },
+          {
+            "name": "volume",
+            "type": "number"
+          },
+          {
+            "name": "volume_unit",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "freight_terms",
+        "type": "string"
+      },
+      {
+        "name": "number_of_originals",
+        "type": "integer"
+      },
+      {
+        "name": "issue_date",
+        "type": "date"
+      },
+      {
+        "name": "issue_place",
+        "type": "string"
+      }
+    ]
+  }
+]

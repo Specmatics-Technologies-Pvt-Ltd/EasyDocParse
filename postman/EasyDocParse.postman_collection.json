@@ -1,0 +1,705 @@
+{
+  "info": {
+    "name": "EasyDocParse API",
+    "description": "Set the collection variable `api_key` to a key from https://easydocparse.com/dashboard, then run the requests in order.\n\nEach upload request needs a document: pick your own file in the Body tab. `api/samples/sample-invoice.pdf` in this repository is a small one to start with.\n\nDocs: https://easydocparse.com/docs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "api_key",
+      "value": "",
+      "description": "Paste your edp_live_... key here"
+    },
+    {
+      "key": "base_url",
+      "value": "https://api.easydocparse.com",
+      "description": "The API address. Normally https://api.easydocparse.com; the Azure address is used here because this Mac's DNS cannot resolve that name yet."
+    },
+    {
+      "key": "host",
+      "value": "api.easydocparse.com"
+    },
+    {
+      "key": "extraction_id",
+      "value": "",
+      "description": "Filled in automatically by the extract requests"
+    },
+    {
+      "key": "webhook_url",
+      "value": "",
+      "description": "An https address that should be called when a background extraction finishes"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Read while you wait",
+      "item": [
+        {
+          "name": "Invoice preset (sample invoice)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "The simplest request. Expect invoice_number INV-1042 and total 590.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/sample-invoice.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "invoice",
+                  "description": "A preset name, or your own fields as JSON"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('completed', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('completed'); });",
+                  "const body = pm.response.json(); if (body.id) pm.collectionVariables.set('extraction_id', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Your own fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "The schema is a JSON object of field names and types: string, number, integer, boolean, date.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/sample-invoice.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "{\"invoice_number\":\"string\",\"total\":\"number\",\"buyer\":\"string\"}",
+                  "description": "A preset name, or your own fields as JSON"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('completed', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('completed'); });",
+                  "const body = pm.response.json(); if (body.id) pm.collectionVariables.set('extraction_id', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Two-page invoice, 46 lines",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "Takes about 20 seconds. Expect 46 line_items and total 120519.01.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/invoice-46-lines.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "invoice",
+                  "description": "A preset name, or your own fields as JSON"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('completed', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('completed'); });",
+                  "const body = pm.response.json(); if (body.id) pm.collectionVariables.set('extraction_id', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Scanned invoice (no text in the PDF)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "The same invoice as pictures of pages, slightly rotated.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/invoice-46-lines-scanned.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "invoice",
+                  "description": "A preset name, or your own fields as JSON"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('completed', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('completed'); });",
+                  "const body = pm.response.json(); if (body.id) pm.collectionVariables.set('extraction_id', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Photo of a page (JPEG)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "A picture counts as one page. Only the first page of the invoice is in it, so the totals are null.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/invoice-photo.jpg",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "invoice",
+                  "description": "A preset name, or your own fields as JSON"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('completed', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('completed'); });",
+                  "const body = pm.response.json(); if (body.id) pm.collectionVariables.set('extraction_id', body.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Long documents in the background",
+      "item": [
+        {
+          "name": "Submit a 12-page statement (async)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "Returns at once with status 202. The id is saved for the next request.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/statement-12.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "bank_statement",
+                  "description": "A preset name, or your own fields as JSON"
+                },
+                {
+                  "key": "async",
+                  "type": "text",
+                  "value": "true",
+                  "disabled": false,
+                  "description": "Read in the background"
+                },
+                {
+                  "key": "webhook_url",
+                  "type": "text",
+                  "value": "{{webhook_url}}",
+                  "disabled": true,
+                  "description": "Tick this row to be called when it is done"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.id) pm.collectionVariables.set('extraction_id', body.id);",
+                  "pm.test('accepted for background reading', () => { pm.response.to.have.status(202); pm.expect(body.status).to.eql('processing'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Check progress / fetch the result",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extractions/{{extraction_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extractions",
+                "{{extraction_id}}"
+              ]
+            },
+            "description": "Send it again every few seconds. pages_processed climbs, then status becomes completed with 450 transactions."
+          }
+        },
+        {
+          "name": "Submit a 30-page statement (async)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "Needs 30 pages of quota: more than the free plan's 25 a day.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/statement-30.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "bank_statement",
+                  "description": "A preset name, or your own fields as JSON"
+                },
+                {
+                  "key": "async",
+                  "type": "text",
+                  "value": "true",
+                  "disabled": false,
+                  "description": ""
+                },
+                {
+                  "key": "webhook_url",
+                  "type": "text",
+                  "value": "{{webhook_url}}",
+                  "disabled": true,
+                  "description": ""
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.id) pm.collectionVariables.set('extraction_id', body.id);",
+                  "pm.test('accepted for background reading', () => { pm.response.to.have.status(202); pm.expect(body.status).to.eql('processing'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Webhooks",
+      "item": [
+        {
+          "name": "Get my signing secret",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/webhook-secret",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhook-secret"
+              ]
+            },
+            "description": "Callbacks are signed with this secret. See https://easydocparse.com/docs/webhooks for how to check the signature."
+          }
+        },
+        {
+          "name": "Replace my signing secret",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/webhook-secret/rotate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhook-secret",
+                "rotate"
+              ]
+            },
+            "description": "Callbacks sent from now on are signed with the new secret."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Errors",
+      "item": [
+        {
+          "name": "Over 20 pages without async (use_async)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "Expect status 413 and the code use_async.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/statement-30.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "bank_statement",
+                  "description": "A preset name, or your own fields as JSON"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unknown preset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "Expect status 400 and the list of presets.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/sample-invoice.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "payslipp",
+                  "description": "A preset name, or your own fields as JSON"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Private webhook address (invalid_webhook_url)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extract",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extract"
+              ]
+            },
+            "description": "Expect status 400.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "easydocparse/sample-invoice.pdf",
+                  "description": "PDF, PNG, JPEG or WebP"
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "value": "invoice",
+                  "description": "A preset name, or your own fields as JSON"
+                },
+                {
+                  "key": "async",
+                  "type": "text",
+                  "value": "true",
+                  "disabled": false,
+                  "description": ""
+                },
+                {
+                  "key": "webhook_url",
+                  "type": "text",
+                  "value": "https://10.0.0.1/hook",
+                  "disabled": false,
+                  "description": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "No API key",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Host",
+                "value": "{{host}}",
+                "description": "Only needed while base_url is the gateway's Azure address. Remove it when base_url is https://api.easydocparse.com."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/extractions/ext_none",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "extractions",
+                "ext_none"
+              ]
+            },
+            "description": "Expect status 401."
+          }
+        }
+      ]
+    }
+  ]
+}

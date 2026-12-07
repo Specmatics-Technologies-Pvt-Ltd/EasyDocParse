@@ -1,0 +1,20 @@
+{
+  "name": "@easydocparse/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "create-key": "tsx scripts/create-key.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "latest",
+    "@anthropic-ai/sdk": "latest",
+    "@fastify/multipart": "^9.0.0",
+    "@speccore/core": "*",
+    "ajv": "^8.17.0",
+    "fastify": "^5.1.0",
+    "pdf-lib": "^1.17.1"
+  }
+}

@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/.git
+web
+postman
+# Never bake settings or secrets into an image; they are supplied at run time.
+**/.env
+**/.env.*
+!**/.env.example
+*.log

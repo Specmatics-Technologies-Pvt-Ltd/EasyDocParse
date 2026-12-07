@@ -1,0 +1,3 @@
+[submodule "speccore"]
+	path = speccore
+	url = https://github.com/Specmatics-Technologies-Pvt-Ltd/SpecCore.git
