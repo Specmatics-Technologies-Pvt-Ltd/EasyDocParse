@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Logo } from "@/components/Logo";
-import { accessHref, menus } from "@/lib/content";
+import { GitHubMark, Logo } from "@/components/Logo";
+import { accessHref, menus, product } from "@/lib/content";
 
 interface MenuLink {
   href: string;
@@ -108,6 +108,9 @@ export function Header() {
           >
             Pricing
           </Link>
+          <a href={product.github} target="_blank" rel="noopener" aria-label="Source code on GitHub" onMouseEnter={() => setOpenMenu(null)} className="flex h-full items-center px-3 text-body transition-colors hover:text-ink">
+            <GitHubMark size={20} />
+          </a>
           {signedIn ? (
             <>
               <Link href="/playground" onClick={closeAll} className={`flex h-full items-center px-3.5 text-sm font-medium transition-colors hover:text-ink ${pathname === "/playground" ? "text-ink" : "text-body"}`}>

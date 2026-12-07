@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
+import { GitHubMark, Logo } from "@/components/Logo";
 import { capabilities, docPages, presets, product, useCases } from "@/lib/content";
 
 const columns = [
@@ -48,6 +48,12 @@ export function Footer() {
             </p>
             <p className="mt-2">
               <a href={`mailto:${product.email}`} className="hover:text-accent">{product.email}</a>
+            </p>
+            <p className="mt-4">
+              <a href={product.github} target="_blank" rel="noopener" className="inline-flex items-center gap-2 font-medium text-ink hover:text-accent">
+                <GitHubMark />
+                Open source on GitHub
+              </a>
             </p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">

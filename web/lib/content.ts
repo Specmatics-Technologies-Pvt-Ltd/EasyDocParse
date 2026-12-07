@@ -11,6 +11,8 @@ export const product = {
   apiBase: "https://api.easydocparse.com",
   email: "team@specmatics.ai",
   parent: { name: "Specmatics Technologies", url: "https://specmatics.ai" },
+  /** Where the source code is published. */
+  github: "https://github.com/Specmatics-Technologies-Pvt-Ltd",
   legalName: "Specmatics Technologies Private Limited",
 };
 
