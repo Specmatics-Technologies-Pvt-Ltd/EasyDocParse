@@ -43,7 +43,7 @@ export function CountUp({ value, prefix = "", suffix = "" }: { value: number; pr
         const tick = (now: number) => {
           const progress = Math.min(1, (now - start) / duration);
           const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = `${prefix}${Math.round(value * eased)}${suffix}`;
+          el.textContent = `${prefix}${Math.round(value * eased).toLocaleString("en")}${suffix}`;
           if (progress < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -56,7 +56,7 @@ export function CountUp({ value, prefix = "", suffix = "" }: { value: number; pr
       cancelAnimationFrame(frame);
     };
   }, [value, prefix, suffix]);
-  return <span ref={ref}>{`${prefix}${value}${suffix}`}</span>;
+  return <span ref={ref}>{`${prefix}${value.toLocaleString("en")}${suffix}`}</span>;
 }
 
 /** Cycles through phrases in place, for the hero headline. */

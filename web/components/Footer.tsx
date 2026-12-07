@@ -23,8 +23,11 @@ const columns = [
     title: "Company",
     links: [
       { href: "/about", label: "About" },
+      { href: "/accuracy", label: "Accuracy" },
       { href: "/security", label: "Security and data" },
       { href: "/contact", label: "Contact" },
+      { href: "/terms", label: "Terms of service" },
+      { href: "/privacy", label: "Privacy policy" },
     ],
   },
 ];
@@ -65,7 +68,13 @@ export function Footer() {
       </div>
       <div className="border-t border-line bg-mist">
         <div className="mx-auto w-full max-w-6xl px-6 py-5 text-xs">
-          <p>© 2026 {product.legalName}. All rights reserved.</p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p>© 2026 {product.legalName}. All rights reserved.</p>
+            <p className="flex gap-5">
+              <Link href="/terms" className="hover:text-accent">Terms</Link>
+              <Link href="/privacy" className="hover:text-accent">Privacy</Link>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

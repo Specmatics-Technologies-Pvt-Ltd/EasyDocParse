@@ -718,6 +718,7 @@ export const menus = [
     links: [
       ...capabilities.map((c) => ({ href: `/product/${c.slug}`, label: c.title })),
       { href: "/playground", label: "Playground" },
+      { href: "/accuracy", label: "Accuracy" },
       { href: "/security", label: "Security and data" },
       { href: "/roadmap", label: "Roadmap" },
     ],
@@ -726,7 +727,7 @@ export const menus = [
     key: "documents",
     label: "Document types",
     href: "/presets",
-    intro: "Eight presets with tested schemas and document knowledge built in.",
+    intro: "Eight presets with ready-made schemas and document knowledge built in.",
     allLabel: "All document types",
     links: presets.map((p) => ({ href: `/presets/${p.name}`, label: p.title })),
   },
@@ -747,3 +748,37 @@ export const menus = [
     links: docPages.map((d) => ({ href: d.slug ? `/docs/${d.slug}` : "/docs", label: d.title })),
   },
 ];
+
+/* ---------- Accuracy ---------- */
+
+/**
+ * Results of the evaluation in `api/eval`, run on 7 December 2026 against the engine the hosted
+ * service uses. Update these only from a fresh run: every number here is a measured one.
+ */
+export const accuracy = {
+  measuredOn: "7 December 2026",
+  results: [
+    { document: "Invoice, 46 line items", kind: "Text PDF", pages: 2, right: 203, total: 203, seconds: 22 },
+    { document: "Receipt", kind: "Text PDF", pages: 1, right: 24, total: 24, seconds: 19 },
+    { document: "Resume", kind: "Text PDF", pages: 1, right: 35, total: 35, seconds: 10 },
+    { document: "Bank statement", kind: "Text PDF", pages: 12, right: 1808, total: 1808, seconds: 83 },
+    { document: "Bank statement", kind: "Text PDF", pages: 40, right: 6063, total: 6064, seconds: 125 },
+    { document: "Bank statement", kind: "Text PDF", pages: 120, right: 18224, total: 18224, seconds: 283 },
+    { document: "Invoice, 46 line items", kind: "Scan", pages: 2, right: 203, total: 203, seconds: 15 },
+    { document: "Receipt", kind: "Scan", pages: 1, right: 23, total: 24, seconds: 10 },
+    { document: "Resume", kind: "Scan", pages: 1, right: 35, total: 35, seconds: 6 },
+    { document: "Bank statement", kind: "Scan", pages: 12, right: 1648, total: 1808, seconds: 77 },
+  ],
+  method: [
+    { title: "Documents with known answers", text: "A script builds each test document from data it also keeps, so there is an exact right answer for every field: every line item, every transaction, every date." },
+    { title: "The real pipeline", text: "Each document goes through the same reading code and the same model the hosted API uses, including the page-by-page reading of long documents." },
+    { title: "Every value is scored", text: "A value counts as right only if it matches exactly. A number that is one cent off, a missing row or a date in the wrong year is a miss. Nothing is rounded in our favour." },
+    { title: "Scans are made the hard way", text: "For the scan rows, each page is turned into a picture first, so the model has no text layer to lean on and must read the image." },
+  ],
+  limits: [
+    "These are documents we generated, with clean layouts. Real documents are messier: stamps, handwriting, skewed photos, unusual layouts. Expect lower numbers on those, and test with your own.",
+    "Four presets have been measured so far: invoice, receipt, bank statement and resume. ID document, contract, payslip and bill of lading are built but not yet measured.",
+    "Dense tables in scans are the weak spot. On the scanned 12-page statement, most misses came from rows that slipped out of position in long tables; the scoring compares row by row, so one slipped row marks the rows after it as wrong too.",
+    "The model can give a different answer on a second run. Each row above is one run, not an average.",
+  ],
+};

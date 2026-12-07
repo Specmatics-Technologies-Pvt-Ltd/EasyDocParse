@@ -35,7 +35,7 @@ export default function SecurityPage() {
               </thead>
               <tbody>
                 {[
-                  ["Uploaded file", "No", "Not kept after the request"],
+                  ["Uploaded file", "Only while it is read", "Deleted once read; never kept after"],
                   ["Extracted data, sources, warnings", "Yes", "Available for 7 days"],
                   ["API key", "Hash only", "Until revoked"],
                   ["Page counts per request", "Yes", "For billing and quotas"],

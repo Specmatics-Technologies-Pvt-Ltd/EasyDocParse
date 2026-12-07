@@ -38,7 +38,8 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
             ))}
           </ul>
           <p className="mt-7 border-t border-line pt-5 text-xs leading-relaxed">
-            By signing in you agree to how we handle data, described on the <Link href="/security" className="text-accent hover:text-accent-dark">security page</Link>.
+            By signing in you agree to the <Link href="/terms" className="text-accent hover:text-accent-dark">terms of service</Link> and the{" "}
+            <Link href="/privacy" className="text-accent hover:text-accent-dark">privacy policy</Link>.
           </p>
         </div>
       </Container>
