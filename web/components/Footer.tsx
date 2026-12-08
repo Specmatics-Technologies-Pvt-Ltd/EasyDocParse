@@ -28,6 +28,7 @@ const columns = [
       { href: "/contact", label: "Contact" },
       { href: "/terms", label: "Terms of service" },
       { href: "/privacy", label: "Privacy policy" },
+      { href: "/refunds", label: "Refunds and cancellation" },
     ],
   },
 ];
@@ -79,6 +80,7 @@ export function Footer() {
             <p className="flex gap-5">
               <Link href="/terms" className="hover:text-accent">Terms</Link>
               <Link href="/privacy" className="hover:text-accent">Privacy</Link>
+              <Link href="/refunds" className="hover:text-accent">Refunds</Link>
             </p>
           </div>
         </div>

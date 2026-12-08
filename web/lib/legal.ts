@@ -225,3 +225,46 @@ export const privacy: LegalSection[] = [
     ],
   },
 ];
+
+export const refunds: LegalSection[] = [
+  {
+    id: "summary",
+    title: "1. In short",
+    paragraphs: [
+      "Paid plans are monthly subscriptions. You can cancel at any time. A payment already made is not refunded, except in the cases listed below. The free plan never bills, so nothing on it needs a refund.",
+      "Paid plans are not open for purchase yet. This policy applies from the day they open.",
+    ],
+  },
+  {
+    id: "cancel",
+    title: "2. Cancelling",
+    points: [
+      "You can cancel a paid plan at any time from your dashboard, or by writing to us.",
+      "After you cancel, the plan keeps working until the end of the month you have paid for. It does not renew, and your account then returns to the free plan.",
+      "Your account, API keys and results are not deleted when you cancel a plan.",
+    ],
+  },
+  {
+    id: "refunds",
+    title: "3. When we refund",
+    paragraphs: ["We refund a payment in full when:"],
+    points: [
+      "you were charged twice for the same month, or charged after you had cancelled;",
+      "you were charged a different amount from the price shown when you subscribed;",
+      "the service was unavailable to you for most of the month you paid for, because of a fault on our side.",
+    ],
+    after: ["We do not refund a month because the plan was not used, or was used less than expected."],
+  },
+  {
+    id: "how",
+    title: "4. How to ask",
+    paragraphs: [
+      `Write to ${product.email} from the address on your account, within 30 days of the payment, and tell us which payment it is. We answer within 5 working days. An approved refund goes back to the card or method you paid with; your bank may take 5 to 10 working days to show it.`,
+    ],
+  },
+  {
+    id: "extra-pages",
+    title: "5. Pages beyond your plan",
+    paragraphs: ["Charges for pages used beyond a plan's included amount are for work already done and are not refunded, unless they were charged in error."],
+  },
+];
