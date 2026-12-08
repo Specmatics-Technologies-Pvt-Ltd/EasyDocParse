@@ -12,7 +12,7 @@ export const product = {
   email: "team@specmatics.ai",
   parent: { name: "Specmatics Technologies", url: "https://specmatics.ai" },
   /** Where the source code is published. */
-  github: "https://github.com/Specmatics-Technologies-Pvt-Ltd",
+  github: "https://github.com/Specmatics-Technologies-Pvt-Ltd/EasyDocParse",
   legalName: "Specmatics Technologies Private Limited",
 };
 
