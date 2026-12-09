@@ -34,7 +34,7 @@ const us = {
   where: "The page number and the text each value was read from. No boxes drawn on the page and no confidence scores; presets warn when figures disagree.",
   files: "PDF, PNG, JPEG and WebP, up to 50 MB and 500 pages. Up to 20 pages are read while you wait; longer documents run in the background with a signed callback.",
   open: "Open source under AGPL 3.0. You can run the whole service yourself.",
-  compliance: "No certifications yet. Hosted in the United States. Uploaded files are not kept after reading; results are kept for 7 days.",
+  compliance: "Hosted in the United States. Uploaded files are not kept after reading; results are kept for 7 days.",
   start: "Create an API key in the dashboard and send one request.",
 };
 
@@ -46,7 +46,7 @@ export const competitors: Competitor[] = [
     description: "A fair comparison of EasyDocParse and Mindee for document extraction: pricing, custom fields, document types, sources, limits and self-hosting.",
     about: "Mindee is a hosted document processing API with a catalogue of ready-made models, client libraries in six languages and a platform for building extraction models.",
     summary:
-      "Both turn documents into structured data through an API. Mindee is the more mature service: more ready-made document types, official client libraries, security certifications and a choice of processing region. EasyDocParse is smaller and simpler: it has a free plan, you send your fields with each request without creating a model first, and the code is open source so you can run it yourself.",
+      "Both turn documents into structured data through an API. Mindee is the more mature service: more ready-made document types, official client libraries and a choice of processing region. EasyDocParse is smaller and simpler: it has a free plan, you send your fields with each request without creating a model first, and the code is open source so you can run it yourself.",
     rows: [
       { topic: "Price to start", us: us.price, them: "No permanent free plan: a 14-day trial with 200 credits, limited to 10 pages per document. Paid plans are billed in credits, where one page is one credit, with reference prices from €44 a month on annual billing. See their pricing page for current figures." },
       { topic: "Your own fields", us: us.fields, them: "You build an extraction model on their platform and define its data schema, with an AI assistant to help. A request names that model, and can override the schema for that one call. One level of nesting; they recommend at most 25 fields." },
@@ -54,13 +54,13 @@ export const competitors: Competitor[] = [
       { topic: "Where each value came from", us: us.where, them: "The page and a polygon around each value, and a confidence level of low, medium, high or certain. Both are options you switch on; confidence costs 1.5 credits a page instead of 1." },
       { topic: "Files and limits", us: us.files, them: "PDF, JPEG, PNG, WebP, TIFF and HEIC, up to 100 MB. Every request is processed in the background: you poll for the result or receive a webhook." },
       { topic: "Open source and self-hosting", us: us.open, them: "The client libraries are open source under the MIT licence. The extraction service is a hosted API; their site does not describe a self-hosted version." },
-      { topic: "Security and data", us: us.compliance, them: "SOC 2 Type II, GDPR with a data processing agreement, and HIPAA-eligible infrastructure. Processing in the EU or the US on Pro and Enterprise plans. Uploaded files are not stored by default; results are kept for hours, not days." },
+      { topic: "Where data is kept", us: us.compliance, them: "Processing in the EU or the US on Pro and Enterprise plans. Uploaded files are not stored by default; results are kept for hours, not days." },
       { topic: "Getting started", us: us.start, them: "Sign up, create or pick a model on the platform, then call it. Official libraries for Python, Node.js, PHP, Ruby, Java and .NET." },
     ],
     chooseThem: [
       "You need a document type we do not have ready, such as passports, customs declarations or purchase orders.",
       "You need a box around each value on the page, or a confidence level, to drive a review screen.",
-      "Your buyer asks for SOC 2 or for processing inside the EU.",
+      "You need documents processed inside the EU.",
       "You want an official client library in your language.",
     ],
     chooseUs: [
@@ -93,14 +93,14 @@ export const competitors: Competitor[] = [
       { topic: "Where each value came from", us: us.where, them: "The page, a box around each value and a confidence score." },
       { topic: "Files and limits", us: us.files, them: "PDF, PNG, JPG and TIFF, and also CSV, XLS, XLSX, TXT and DOCX. An optional background mode for longer files. We did not find a maximum file size on their site." },
       { topic: "Open source and self-hosting", us: us.open, them: "The platform is commercial. Private cloud and on-premises deployment are offered on the Enterprise plan. Separately, they publish open-source tools, including the DocStrange library under the MIT licence." },
-      { topic: "Security and data", us: us.compliance, them: "ISO 27001 certification and a yearly SOC 2 Type II examination. Servers in the United States, the EU and India, with data residency and a HIPAA agreement on the Enterprise plan." },
+      { topic: "Where data is kept", us: us.compliance, them: "Servers in the United States, the EU and India, with a choice of region on the Enterprise plan." },
       { topic: "Beyond extraction", us: "Nothing: one API that returns JSON. Routing, review and exports are yours to build.", them: "A workflow builder, approval rules, a review screen for people, duplicate detection, and exports to accounting and business systems." },
     ],
     chooseThem: [
       "You want the whole process handled: inbox, extraction, approval and export to your accounting system.",
       "People who are not developers will set up and run the process.",
       "You need a review screen for staff, with low-confidence results sent to a person.",
-      "You need the service inside your own cloud with a vendor contract, certifications and support.",
+      "You need the service inside your own cloud with a vendor contract and support.",
     ],
     chooseUs: [
       "You are a developer and want one request that returns JSON, with the workflow in your own code.",
@@ -124,7 +124,7 @@ export const competitors: Competitor[] = [
     description: "A fair comparison of EasyDocParse and Amazon Textract: price per page, custom fields, document types, limits and what you need to set up.",
     about: "Amazon Textract is the document analysis service of Amazon Web Services. Textract Core detects text, forms, tables and answers to queries; Textract Insights, a newer generative AI capability, extracts fields from a schema.",
     summary:
-      "Textract is built for very large volumes inside AWS: documents of up to 3,000 pages, 18 regions, deep compliance coverage and raw text reading at a fraction of a cent per page. It is also more work to use: you need an AWS account, permissions and storage buckets, and with Textract Core you assemble your fields from low-level blocks. EasyDocParse does less, but one request with a schema returns finished JSON, and you can start on a free plan without a cloud account.",
+      "Textract is built for very large volumes inside AWS: documents of up to 3,000 pages, 18 regions and raw text reading at a fraction of a cent per page. It is also more work to use: you need an AWS account, permissions and storage buckets, and with Textract Core you assemble your fields from low-level blocks. EasyDocParse does less, but one request with a schema returns finished JSON, and you can start on a free plan without a cloud account.",
     rows: [
       { topic: "Price to start", us: us.price, them: "Pay per page with no minimum. In US East: $1.50 per 1,000 pages for plain text, $10 per 1,000 for invoices and receipts, $15 per 1,000 for queries, $50 per 1,000 for forms, and $40 per 1,000 for schema-based extraction with Textract Insights. New AWS customers get a free tier for three months." },
       { topic: "Your own fields", us: us.fields, them: "Textract Core: ask up to 15 questions per page, or 30 in background jobs, and assemble the answers from blocks yourself. Textract Insights: describe your fields in a blueprint, which uses AWS's own schema format, and receive JSON keyed by those fields; it runs only as a background job through S3, in two US regions." },
@@ -132,14 +132,14 @@ export const competitors: Competitor[] = [
       { topic: "Where each value came from", us: us.where, them: "The page, the exact position of each item and a confidence score, down to single words and table cells in Core." },
       { topic: "Files and limits", us: us.files, them: "PDF, PNG, JPEG and TIFF. While you wait: one page, up to 10 MB. Background jobs: up to 3,000 pages and 500 MB, with the document in an S3 bucket and completion announced through a notification topic." },
       { topic: "Open source and self-hosting", us: us.open, them: "A service inside AWS. Their pages do not describe a self-hosted version." },
-      { topic: "Security and data", us: us.compliance, them: "HIPAA eligible and covered by SOC, ISO and PCI programmes. Core is available in 18 regions. AWS may use content to improve the service unless you opt out through an AWS Organizations policy." },
+      { topic: "Where data is kept", us: us.compliance, them: "Core is available in 18 regions. AWS may use content to improve the service unless you opt out through an AWS Organizations policy." },
       { topic: "Getting started", us: us.start, them: "An AWS account, an identity with permissions, and S3 buckets for anything longer than one page." },
     ],
     chooseThem: [
       "Your systems already run on AWS and documents already sit in S3.",
       "You process very large volumes, or documents longer than 500 pages.",
       "You mostly need raw text, tables or word positions, where its price per page is far lower than ours.",
-      "You need handwriting, signature detection, a specific region, or HIPAA and PCI coverage.",
+      "You need handwriting, signature detection, or a specific region.",
     ],
     chooseUs: [
       "You want finished JSON in your own shape from one request, without assembling blocks or learning a blueprint format.",
@@ -166,5 +166,4 @@ export const overview: { topic: string; us: string; cells: Record<string, string
   { topic: "Ready-made types", us: "8", cells: { mindee: "27", nanonets: "7 listed", "amazon-textract": "Invoices, receipts, US IDs, mortgage documents and more" } },
   { topic: "Position on the page and confidence", us: "Page and text only", cells: { mindee: "Yes, as options", nanonets: "Yes", "amazon-textract": "Yes" } },
   { topic: "Open source, run it yourself", us: "Yes", cells: { mindee: "Client libraries only", nanonets: "On-premises on Enterprise; not open source", "amazon-textract": "No, an AWS service" } },
-  { topic: "Security certifications", us: "None yet", cells: { mindee: "SOC 2 Type II", nanonets: "ISO 27001, SOC 2 Type II", "amazon-textract": "HIPAA eligible, SOC, ISO, PCI" } },
 ];

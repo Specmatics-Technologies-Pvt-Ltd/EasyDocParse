@@ -1,3 +1,4 @@
+import { IndiaFlag } from "@/components/IndiaFlag";
 import Link from "next/link";
 import { Faq, Marquee, Pipeline } from "@/components/blocks";
 import { CodeBlock, CodeTabs } from "@/components/Code";
@@ -37,7 +38,10 @@ export default function HomePage() {
               <ButtonLink href="/docs">Read the quickstart</ButtonLink>
               <ButtonLink href="/playground" variant="onDark">Try a document</ButtonLink>
             </div>
-            <p className="mt-6 text-sm text-slate-400">No templates. No training. No sales call.</p>
+            <p className="mt-6 text-sm text-slate-400">Free for 100 pages a month. No card needed. Open source.</p>
+            <p className="mt-2 flex items-center gap-2 text-sm text-slate-400">
+              <IndiaFlag /> Built in India by Specmatics Technologies
+            </p>
           </div>
           <HeroDemo docs={heroDocs} />
         </Container>

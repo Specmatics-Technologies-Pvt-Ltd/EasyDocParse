@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IndiaFlag } from "@/components/IndiaFlag";
 import { Reveal } from "@/components/motion";
 import { ButtonLink, CallToAction, Container, PageHero, SectionHeading } from "@/components/ui";
 import { product } from "@/lib/content";
@@ -21,7 +22,7 @@ export default function AboutPage() {
           <SectionHeading eyebrow="Who we are" title={`A product of ${product.parent.name}`} />
           <div className="mt-6 space-y-4 leading-relaxed">
             <p>
-              {product.parent.name} is a software and AI engineering company based in Gurgaon, India. We design and build
+              {product.parent.name} is a software and AI engineering company based in Gurgaon, India <IndiaFlag />. We design and build
               AI systems, SaaS platforms and cloud architecture for enterprises and growing businesses.
             </p>
             <p>

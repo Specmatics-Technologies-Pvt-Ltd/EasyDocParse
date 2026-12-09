@@ -22,7 +22,7 @@ export default function ComparePage() {
       />
 
       <Container className="py-20">
-        <SectionHeading eyebrow="At a glance" title="Four services, seven questions" intro={`Checked on ${checkedOn}. Each service has its own page below with details and links to the sources.`} />
+        <SectionHeading eyebrow="At a glance" title="Four services, six questions" intro={`Checked on ${checkedOn}. Each service has its own page below with details and links to the sources.`} />
         <Reveal>
           <div className="mt-10 overflow-x-auto rounded-xl border border-line">
             <table className="w-full min-w-[820px] border-collapse text-left text-sm">

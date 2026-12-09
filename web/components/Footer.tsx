@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { IndiaFlag } from "@/components/IndiaFlag";
 import { GitHubMark, Logo } from "@/components/Logo";
+import { competitors } from "@/lib/compare";
 import { capabilities, docPages, presets, product, useCases } from "@/lib/content";
 
 const columns = [
@@ -25,6 +27,7 @@ const columns = [
       { href: "/about", label: "About" },
       { href: "/accuracy", label: "Accuracy" },
       { href: "/compare", label: "Compare" },
+      ...competitors.map((c) => ({ href: `/compare/${c.slug}`, label: `vs ${c.name}` })),
       { href: "/security", label: "Security and data" },
       { href: "/contact", label: "Contact" },
       { href: "/terms", label: "Terms of service" },
@@ -47,6 +50,10 @@ export function Footer() {
               <a href={product.parent.url} className="font-medium text-ink underline-offset-4 hover:underline">
                 {product.parent.name}
               </a>
+            </p>
+            <p className="mt-2 flex items-center gap-2">
+              <IndiaFlag />
+              Based in India
             </p>
             <p className="mt-2">
               <a href={`mailto:${product.email}`} className="hover:text-accent">{product.email}</a>
@@ -77,7 +84,7 @@ export function Footer() {
       <div className="border-t border-line bg-mist">
         <div className="mx-auto w-full max-w-6xl px-6 py-5 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p>© 2026 {product.legalName}. All rights reserved.</p>
+            <p className="flex items-center gap-2">© 2026 {product.legalName}. Made in India <IndiaFlag className="h-3 w-auto" /></p>
             <p className="flex gap-5">
               <Link href="/terms" className="hover:text-accent">Terms</Link>
               <Link href="/privacy" className="hover:text-accent">Privacy</Link>
