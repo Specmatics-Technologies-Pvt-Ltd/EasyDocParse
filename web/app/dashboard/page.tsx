@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock } from "@/components/Code";
 import { KeyManager, type KeyInfo } from "@/components/KeyManager";
+import { PlanCard } from "@/components/PlanCard";
 import { Container } from "@/components/ui";
-import { product } from "@/lib/content";
+import { plans, product } from "@/lib/content";
 import { account, PRODUCT } from "@/lib/platform";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false, follow: false } };
@@ -12,6 +13,9 @@ export const dynamic = "force-dynamic";
 type Subscription = {
   plan: string;
   status: string;
+  current_period_end: string | null;
+  cancel_at: string | null;
+  billing: { provider: string; plans: string[] } | null;
   limits: { included: number; daily: number | null; overage: boolean } | null;
   usage: { month: number; day: number };
 };
@@ -34,7 +38,8 @@ function Meter({ label, used, limit, note }: { label: string; used: number; limi
   );
 }
 
-export default async function Dashboard() {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ billing?: string }> }) {
+  const { billing: billingNote } = await searchParams;
   const [{ account: me }, subscription, { keys }] = await Promise.all([
     account<{ account: { email: string; name: string | null } }>("/v1/me"),
     account<Subscription>(`/v1/products/${PRODUCT}/subscription`),
@@ -42,6 +47,9 @@ export default async function Dashboard() {
   ]);
   const apiUrl = (process.env.PUBLIC_API_URL ?? product.apiBase).replace(/\/$/, "");
   const limits = subscription.limits;
+  // Paid plans the platform can sell right now, with the prices the pricing page shows.
+  const buyable = subscription.billing?.plans ?? [];
+  const offers = plans.filter((plan) => buyable.includes(plan.name.toLowerCase())).map(({ name, price, pages }) => ({ name, price, pages }));
 
   return (
     <>
@@ -64,14 +72,14 @@ export default async function Dashboard() {
       <section className="bg-mist py-12">
         <Container>
           <div className="grid gap-5 md:grid-cols-3">
-            <div className="rounded-xl border border-line bg-white p-6">
-              <p className="text-xs font-semibold uppercase tracking-wide">Plan</p>
-              <p className="mt-3 text-3xl font-semibold capitalize text-ink">{subscription.plan}</p>
-              <p className="mt-3 text-sm">
-                {subscription.plan === "free" ? "Free, with no card on file. Paid plans are not open for purchase yet." : "Thank you for supporting EasyDocParse."}{" "}
-                <Link href="/pricing" className="text-accent hover:text-accent-dark">See plans</Link>
-              </p>
-            </div>
+            <PlanCard
+              plan={subscription.plan}
+              status={subscription.status}
+              renewsAt={subscription.current_period_end}
+              endsAt={subscription.cancel_at}
+              offers={offers}
+              justPaid={billingNote === "done"}
+            />
             {limits && (
               <Meter
                 label="This month"
