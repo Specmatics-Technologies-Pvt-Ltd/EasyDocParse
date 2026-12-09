@@ -3,7 +3,7 @@ import { Reveal } from "@/components/motion";
 import { ButtonLink, CallToAction, Container, PageHero, SectionHeading } from "@/components/ui";
 import { product } from "@/lib/content";
 
-export const metadata: Metadata = { title: "About", description: "EasyDocParse is built by Specmatics Technologies." };
+export const metadata: Metadata = { title: "About", description: "EasyDocParse is an open-source document extraction API built by Specmatics Technologies. What we believe and how we work." };
 
 const principles = [
   { title: "Easy first", text: "If it takes more than a few minutes to get a first result, we have more work to do. One endpoint, one request, clear errors." },

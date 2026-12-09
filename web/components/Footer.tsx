@@ -24,6 +24,7 @@ const columns = [
     links: [
       { href: "/about", label: "About" },
       { href: "/accuracy", label: "Accuracy" },
+      { href: "/compare", label: "Compare" },
       { href: "/security", label: "Security and data" },
       { href: "/contact", label: "Contact" },
       { href: "/terms", label: "Terms of service" },

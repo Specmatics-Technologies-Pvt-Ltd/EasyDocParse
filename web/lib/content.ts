@@ -721,6 +721,7 @@ export const menus = [
       ...capabilities.map((c) => ({ href: `/product/${c.slug}`, label: c.title })),
       { href: "/playground", label: "Playground" },
       { href: "/accuracy", label: "Accuracy" },
+      { href: "/compare", label: "Compare" },
       { href: "/security", label: "Security and data" },
       { href: "/roadmap", label: "Roadmap" },
     ],

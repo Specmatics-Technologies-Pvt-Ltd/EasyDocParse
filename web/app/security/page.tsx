@@ -3,7 +3,7 @@ import { Reveal } from "@/components/motion";
 import { CallToAction, Container, PageHero, SectionHeading } from "@/components/ui";
 import { product, securityPoints } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Security and data", description: "How EasyDocParse handles API keys, documents and results." };
+export const metadata: Metadata = { title: "Security and data", description: "How EasyDocParse handles your documents, results and API keys: what is stored, for how long, where, and who can see it." };
 
 export default function SecurityPage() {
   return (

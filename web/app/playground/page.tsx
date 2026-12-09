@@ -5,7 +5,7 @@ import { Playground } from "@/components/Playground";
 import { Container, PageHero } from "@/components/ui";
 import { SESSION_COOKIE } from "@/lib/platform";
 
-export const metadata: Metadata = { title: "Playground" };
+export const metadata: Metadata = { title: "Playground", robots: { index: false, follow: true } };
 // Depends on who is signed in.
 export const dynamic = "force-dynamic";
 

@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Container, PageHero } from "@/components/ui";
 import { accessHref, product } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Contact", description: "Get an API key, ask a question or request a document type." };
+export const metadata: Metadata = { title: "Contact", description: "Ask a question, report a document that reads badly or request a new document type. Messages go to the engineering team." };
 
 const notes = [
   { title: "Need an API key?", text: "You do not have to ask. Sign in and create one yourself in under a minute; the free plan needs no card.", label: "Open the dashboard", href: accessHref },

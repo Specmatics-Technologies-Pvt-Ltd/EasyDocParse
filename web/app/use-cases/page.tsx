@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion";
 import { CallToAction, Container, PageHero } from "@/components/ui";
 import { useCases } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Use cases", description: "What teams build with document extraction: payables, expenses, lending, onboarding, recruitment, logistics and contracts." };
+export const metadata: Metadata = { title: "Use cases for document extraction", description: "What teams build with document extraction: payables, expenses, lending, onboarding, recruitment, logistics and contracts." };
 
 export default function UseCasesPage() {
   return (

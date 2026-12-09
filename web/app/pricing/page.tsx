@@ -3,9 +3,11 @@ import { Faq } from "@/components/blocks";
 import { PlanFinder } from "@/components/demos";
 import { Reveal } from "@/components/motion";
 import { CallToAction, Container, PageHero, SectionHeading } from "@/components/ui";
+import { JsonLd } from "@/components/JsonLd";
 import { accessHref, plans, pricingFaqs } from "@/lib/content";
+import { breadcrumbs, faqGraph } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Pricing", description: "Simple monthly plans priced by pages. Start for free." };
+export const metadata: Metadata = { title: "Pricing: document extraction API from $0", description: "Free for 100 pages a month with no card. Pro is $20 a month for 1,000 pages and Scale is $90 for 6,000. Failed extractions are never counted." };
 
 const included = [
   ["All eight presets", true, true, true],
@@ -21,6 +23,8 @@ const included = [
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={faqGraph(pricingFaqs)} />
+      <JsonLd data={breadcrumbs([{ name: "Pricing", path: "/pricing" }])} />
       <PageHero eyebrow="Pricing" title="Pay for pages, start for free" intro="Every plan includes all presets, custom schemas, sources and warnings. No sales call, and failed extractions are never counted." />
       <Container className="py-16">
         <div className="grid gap-6 md:grid-cols-3">

@@ -4,7 +4,7 @@ import { SignInForm } from "@/components/SignInForm";
 import { Container } from "@/components/ui";
 import { signInMethods } from "@/lib/signin";
 
-export const metadata: Metadata = { title: "Sign in", description: "Sign in to EasyDocParse to create API keys and see your usage." };
+export const metadata: Metadata = { title: "Sign in", description: "Sign in to EasyDocParse to create API keys and see your usage.", robots: { index: false, follow: true } };
 
 const reasons: Record<string, string> = {
   state: "That sign-in attempt could not be verified. Please try again.",

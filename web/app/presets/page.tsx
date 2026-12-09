@@ -5,7 +5,7 @@ import { CallToAction, Container, PageHero } from "@/components/ui";
 import { presetDetails, presets } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Document types",
+  title: "Document types: invoices, receipts, bank statements and more",
   description: "The eight document types EasyDocParse reads out of the box, with every field they return.",
 };
 

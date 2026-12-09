@@ -2,8 +2,10 @@ import Link from "next/link";
 import { Faq, Marquee, Pipeline } from "@/components/blocks";
 import { CodeBlock, CodeTabs } from "@/components/Code";
 import { ChecksDemo, HeroDemo, SourceExplorer, UseCaseTabs } from "@/components/demos";
+import { JsonLd } from "@/components/JsonLd";
 import { CountUp, Reveal } from "@/components/motion";
 import { ButtonLink, CallToAction, Container, Eyebrow, SectionHeading } from "@/components/ui";
+import { faqGraph, siteGraph } from "@/lib/seo";
 import { codeSamples, comparison, customSchemaSample, homeFaqs, plans, presetDetails, presets, sampleResponse, stats, steps, useCases } from "@/lib/content";
 
 const heroDocs = ["invoice", "payslip", "bill_of_lading"].map((key) => ({
@@ -18,6 +20,8 @@ const marqueeFields = presets.flatMap((preset) => preset.fields.slice(0, 5).map(
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={siteGraph} />
+      <JsonLd data={faqGraph(homeFaqs)} />
       <section className="hero-grid">
         <Container className="grid items-center gap-12 py-20 lg:grid-cols-[1fr_1.1fr] lg:py-24">
           <div>

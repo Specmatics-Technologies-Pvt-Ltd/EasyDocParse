@@ -3,7 +3,7 @@ import { Reveal } from "@/components/motion";
 import { CallToAction, Container, PageHero } from "@/components/ui";
 import { product, roadmap } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Roadmap", description: "What EasyDocParse does today and what is coming next." };
+export const metadata: Metadata = { title: "Roadmap", description: "What the EasyDocParse document extraction API does today, what is being built and what is planned next." };
 
 const tone = ["bg-signal", "bg-accent", "bg-body/50"];
 

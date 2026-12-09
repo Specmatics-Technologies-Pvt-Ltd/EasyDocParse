@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion";
 import { ButtonLink, CallToAction, Container, Eyebrow, PageHero, SectionHeading } from "@/components/ui";
 import { capabilities, features, limits, presets } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Product", description: "What EasyDocParse does: presets, custom schemas, sources and consistency checks behind one endpoint." };
+export const metadata: Metadata = { title: "Document extraction API features", description: "One endpoint that turns PDFs, scans and photos into JSON: eight ready-made document types, your own schemas, a source for every value and checks on the totals." };
 
 export default function ProductPage() {
   return (
