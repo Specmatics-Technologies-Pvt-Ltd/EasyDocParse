@@ -2,7 +2,7 @@ import { product } from "./content";
 
 export type LegalSection = { id: string; title: string; paragraphs?: string[]; points?: string[]; after?: string[] };
 
-export const legalUpdated = "7 December 2026";
+export const legalUpdated = "9 December 2026";
 const company = product.legalName;
 
 export const terms: LegalSection[] = [
@@ -29,7 +29,7 @@ export const terms: LegalSection[] = [
     title: "3. Plans and limits",
     paragraphs: [
       "The free plan includes a monthly and a daily number of pages, shown on the pricing page. When a limit is reached, requests are refused until it resets. The free plan needs no card and never bills.",
-      "Paid plans are described on the pricing page but are not open for purchase yet. When they open, their price, billing period and cancellation rules will be shown before you pay, and these terms will be updated.",
+      "Paid plans are monthly subscriptions, at the prices on the pricing page. They are sold through Paddle.com, our reseller and Merchant of Record: Paddle takes the payment, adds any sales tax or VAT that applies where you are, and sends your receipts. Paddle's own terms for buyers apply to the payment. The price and billing period are shown before you pay, and a plan renews each month until you cancel.",
       "We may change the limits of the free plan. We will announce a reduction on the website before it takes effect.",
     ],
   },
@@ -172,6 +172,7 @@ export const privacy: LegalSection[] = [
       "Microsoft Azure: hosts the service and its database in the United States (Central US region), and provides the AI models that read documents through Azure OpenAI. Documents are sent to those models to be read. Depending on the type of document, the model may process it in a Microsoft data centre in the United States or in another Azure region worldwide. Microsoft's terms for Azure OpenAI state that customer data is not used to train its models. Under those terms Microsoft may keep content sent to the models for a limited time to detect abuse of its service.",
       "WorkOS: runs sign-in. It receives your email address and, when you choose Google or GitHub, the basic profile those services share.",
       "Google and GitHub: only if you choose to sign in with them.",
+      "Paddle: sells our paid plans as Merchant of Record. When you buy a plan, Paddle receives your email address, billing country and payment details, and tells us which plan you bought. We never see or store your card number.",
       "Resend: delivers the emails we send, so it receives your email address and the content of those emails.",
       "Cloudflare: answers DNS lookups for our domain names. Your traffic to the service does not pass through it.",
     ],
@@ -232,7 +233,7 @@ export const refunds: LegalSection[] = [
     title: "1. In short",
     paragraphs: [
       "Paid plans are monthly subscriptions. You can cancel at any time. A payment already made is not refunded, except in the cases listed below. The free plan never bills, so nothing on it needs a refund.",
-      "Paid plans are not open for purchase yet. This policy applies from the day they open.",
+      "Payments are taken by Paddle.com, our reseller and Merchant of Record. Refunds are made through Paddle to the payment method you used.",
     ],
   },
   {
