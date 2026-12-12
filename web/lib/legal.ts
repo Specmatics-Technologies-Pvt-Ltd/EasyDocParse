@@ -2,7 +2,7 @@ import { product } from "./content";
 
 export type LegalSection = { id: string; title: string; paragraphs?: string[]; points?: string[]; after?: string[] };
 
-export const legalUpdated = "9 December 2026";
+export const legalUpdated = "12 December 2026";
 const company = product.legalName;
 
 export const terms: LegalSection[] = [
@@ -162,7 +162,7 @@ export const privacy: LegalSection[] = [
       "To keep the service secure and to find and fix faults.",
       "To answer you when you write to us.",
     ],
-    after: ["We do not send marketing email, and the website has no advertising or analytics trackers."],
+    after: ["We do not send marketing email. The website uses Google Tag Manager to measure visits, as described under Cookies below."],
   },
   {
     id: "providers",
@@ -172,6 +172,7 @@ export const privacy: LegalSection[] = [
       "Microsoft Azure: hosts the service and its database in the United States (Central US region), and provides the AI models that read documents through Azure OpenAI. Documents are sent to those models to be read. Depending on the type of document, the model may process it in a Microsoft data centre in the United States or in another Azure region worldwide. Microsoft's terms for Azure OpenAI state that customer data is not used to train its models. Under those terms Microsoft may keep content sent to the models for a limited time to detect abuse of its service.",
       "WorkOS: runs sign-in. It receives your email address and, when you choose Google or GitHub, the basic profile those services share.",
       "Google and GitHub: only if you choose to sign in with them.",
+      "Google Tag Manager: loads the measurement tags we use to count visits to the website. When a page loads, Google receives your IP address, browser details and the address of the page.",
       "Paddle: sells our paid plans as Merchant of Record. When you buy a plan, Paddle receives your email address, billing country and payment details, and tells us which plan you bought. We never see or store your card number.",
       "Resend: delivers the emails we send, so it receives your email address and the content of those emails.",
       "Cloudflare: answers DNS lookups for our domain names. Your traffic to the service does not pass through it.",
@@ -182,7 +183,7 @@ export const privacy: LegalSection[] = [
     id: "cookies",
     title: "6. Cookies",
     paragraphs: [
-      "The website sets only the cookies needed for sign-in: a short-lived one while you are signing in, and a session cookie that keeps you signed in for up to 30 days or until you sign out. Scripts on the page cannot read the session cookie. There are no advertising or analytics cookies, so there is no cookie banner.",
+      "The website sets only the cookies needed for sign-in: a short-lived one while you are signing in, and a session cookie that keeps you signed in for up to 30 days or until you sign out. Scripts on the page cannot read the session cookie. In addition, the website loads Google Tag Manager, and the measurement tags it loads may set cookies of their own to tell visits apart. You can block these in your browser without affecting sign-in.",
     ],
   },
   {
